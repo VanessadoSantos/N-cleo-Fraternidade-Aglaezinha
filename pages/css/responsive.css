@@ -1,0 +1,254 @@
+/* ==========================================================================
+   NUFA - responsive.css
+   Ajustes para tablet e celular (carregue sempre por último)
+   ========================================================================== */
+
+/* MENU: vira hambúrguer em telas até 1100px (são muitos links para caber) */
+@media (max-width: 1100px) {
+    .btn-menu {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        display: none; /* aberto via JavaScript (classe .active) */
+        width: 100%;
+        max-height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        background-color: var(--white);
+        box-shadow: 0 8px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-menu.active {
+        display: block;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 16px 20px 24px;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 12px 8px;
+        font-size: 1rem;
+    }
+
+    .nav-menu a.btn-doar-nav {
+        margin-top: 8px;
+        text-align: center;
+    }
+}
+
+/* TABLET E CELULAR */
+@media (max-width: 768px) {
+    .section {
+        padding: 56px 0;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+        margin-bottom: 32px;
+    }
+
+    .logo-text strong {
+        font-size: 0.9rem;
+    }
+
+    .logo-text small {
+        font-size: 0.7rem;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    /* Hero */
+    .hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .hero {
+        min-height: 680px;
+        padding-top: calc(var(--header-height) + 36px);
+        text-align: center;
+        background-position: 58% center;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    /* Tabela de horários: cada dia vira um bloco */
+    .tabela-horarios,
+    .tabela-horarios tbody,
+    .tabela-horarios tr,
+    .tabela-horarios th,
+    .tabela-horarios td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabela-horarios thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .tabela-wrapper {
+        overflow: visible;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .tabela-horarios {
+        border-collapse: separate;
+        border-spacing: 0 12px;
+    }
+
+    .tabela-horarios tbody tr {
+        overflow: hidden;
+        margin-bottom: 12px;
+        border: 1px solid #dbe4ee;
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 4px 14px rgba(15, 61, 122, 0.06);
+    }
+
+    .tabela-horarios tbody tr:hover {
+        background: var(--white);
+    }
+
+    .tabela-horarios tbody th {
+        padding: 14px 16px;
+        background: var(--bg-light);
+        border-left: 4px solid var(--accent-color);
+        border-bottom: none;
+    }
+
+    .tabela-horarios tbody td:nth-child(2) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tabela-horarios tbody td:last-child {
+        padding: 14px 16px 16px;
+    }
+
+    .tabela-horarios tbody td:last-child::before {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-muted);
+        content: "Atividades";
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .tabela-horarios .lista-simples li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .tabela-horarios .lista-simples li + li {
+        margin-top: 10px;
+    }
+
+    /* Preços da livraria */
+    .precos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Carrossel: 1 cartaz por vez (o galeria.js usa o mesmo limite de 768px) */
+    .carousel-item {
+        flex: 0 0 100%;
+    }
+
+    .prev-btn { left: -10px; }
+    .next-btn { right: -10px; }
+
+    /* Contato */
+    .mapa-wrapper,
+    .mapa-wrapper iframe {
+        min-height: 300px;
+    }
+
+    /* Calculadora */
+    .calculadora {
+        padding: 24px 20px;
+    }
+
+    /* PIX: uma coluna, com o QR Code no topo */
+    .pix-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .pix-qr {
+        order: -1;
+        padding: 20px;
+    }
+
+    .pix-key-box {
+        max-width: none;
+    }
+
+    .pix-chave {
+        font-size: 1.1rem;
+    }
+
+    .redes-links {
+        justify-content: center;
+    }
+
+    .redes h4,
+    .info-visita h3 {
+        text-align: center;
+    }
+
+    .acoes-contato {
+        text-align: center;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 480px) {
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        padding: 14px 20px;
+    }
+
+    .form-prece {
+        padding: 22px 18px;
+    }
+
+    .whatsapp-flutuante {
+        right: 16px;
+        width: 54px;
+        height: 54px;
+        font-size: 27px;
+    }
+}

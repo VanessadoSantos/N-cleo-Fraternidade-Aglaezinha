@@ -1,0 +1,349 @@
+/* ==========================================================================
+   NUFA - Núcleo Fraternidade Aglaezinha
+   style.css: variáveis, base, layout, cabeçalho, hero e rodapé
+   Os componentes ficam em components.css e os ajustes de tela em responsive.css
+   ========================================================================== */
+
+/* 1. VARIÁVEIS (paleta da identidade do NUFA) ---------------------------- */
+:root {
+    --primary-color: #0f3d7a;     /* Azul real: confiança e espiritualidade */
+    --primary-dark: #0b2d5b;
+    --secondary-color: #dc2626;   /* Vermelho do coração: amor e caridade */
+    --secondary-dark: #b91c1c;
+    --accent-color: #dfb119;      /* Dourado dos detalhes dos cartazes */
+    --text-color: #1e293b;
+    --text-muted: #55657a;
+    --bg-light: #f1f5f9;
+    --white: #ffffff;
+    --border-color: #cbd5e1;
+
+    --border-radius: 12px;
+    --box-shadow: 0 12px 30px -16px rgba(15, 61, 122, 0.32);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --header-height: 80px;
+    --carousel-gap: 20px;
+    --font-base: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
+}
+
+/* 2. RESET E BASE --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 8px); /* o menu fixo não cobre os títulos */
+    font-family: var(--font-base);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    color: var(--text-color);
+    background-color: var(--white);
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--primary-color);
+}
+
+/* Garante que o atributo hidden sempre esconda o elemento */
+[hidden] {
+    display: none !important;
+}
+
+/* Foco visível para quem navega pelo teclado */
+:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* 3. UTILIDADES ----------------------------------------------------------- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background: var(--primary-color);
+    color: var(--white);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 12px;
+    outline-color: var(--white);
+}
+
+/* 4. LAYOUT --------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.container-medio {
+    max-width: 900px;
+}
+
+.container-estreito {
+    max-width: 600px;
+}
+
+.section {
+    padding: 88px 0;
+}
+
+.section-alt {
+    background-color: var(--bg-light);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.25rem;
+    line-height: 1.2;
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    margin-bottom: 40px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+.section-title + .section-intro {
+    margin-top: -16px;
+}
+
+.section-intro {
+    max-width: 700px;
+    margin: 0 auto 36px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.grid-stretch {
+    align-items: stretch;
+}
+
+/* 5. CABEÇALHO ------------------------------------------------------------ */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.97);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(15, 61, 122, 0.1);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-height);
+}
+
+.logo img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.logo-text {
+    display: grid;
+    gap: 1px;
+    line-height: 1.2;
+}
+
+.logo-text strong {
+    font-size: 0.98rem;
+}
+
+.logo-text small {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+}
+
+.nav-menu ul {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    list-style: none;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+}
+
+/* 6. HERO / INÍCIO -------------------------------------------------------- */
+.hero {
+    display: flex;
+    align-items: center;
+    min-height: min(780px, 88vh);
+    padding: calc(var(--header-height) + 48px) 0 72px;
+    text-align: left;
+    color: var(--white);
+    background-color: #123b61;
+    background-image:
+        linear-gradient(100deg, rgba(8, 39, 70, 0.96) 0%, rgba(15, 61, 122, 0.93) 58%, rgba(15, 61, 122, 0.9) 100%),
+        url("../../images/assistencia%20espiritual.png");
+    background-size: cover;
+    background-position: center 42%;
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    max-width: 760px;
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 660px;
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+}
+
+.hero :focus-visible {
+    outline-color: var(--white);
+}
+
+/* 7. SOBRE ---------------------------------------------------------------- */
+.sobre-texto p {
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+}
+
+.sobre-imagem img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+/* 8. RODAPÉ --------------------------------------------------------------- */
+.footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 36px 0;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-redes {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.footer-redes a {
+    color: #cbd5e1;
+    font-size: 1.3rem;
+    transition: var(--transition);
+}
+
+.footer-redes a:hover {
+    color: var(--white);
+}
+
+.footer :focus-visible {
+    outline-color: var(--white);
+}
+
+/* 9. ACESSIBILIDADE: respeitar quem prefere menos movimento --------------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

@@ -12,7 +12,7 @@ Este projeto foi desenvolvido com o objetivo de digitalizar e otimizar a gestão
 
 ### Tecnologias Utilizadas
 * **Frontend:** HTML5, CSS3, JavaScript
-* **Hospedagem:** GitHub Pages (ou preencha aqui com o servidor usado)
+* **Hospedagem:** GitHub Pages
 
 ---
 
@@ -20,16 +20,26 @@ Este projeto foi desenvolvido com o objetivo de digitalizar e otimizar a gestão
 
 1. **Clonar o repositório:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/VanessadoSantos/N-cleo-Fraternidade-Aglaezinha.git
    ```
 
 2. **Navegar até a pasta do projeto:**
    ```bash
-   cd nucleo-fraternidade-aglaezinha
+   cd N-cleo-Fraternidade-Aglaezinha
    ```
 
 3. **Abrir o arquivo principal:**
    * Dê um duplo clique no arquivo `index.html` ou abra a pasta no seu editor de código (como o VS Code).
+
+## 🌐 Publicação no GitHub Pages
+
+O site é publicado automaticamente pela GitHub Action deste repositório sempre que há um push para a branch `main`. O pacote inclui o HTML, os scripts, os estilos e apenas as imagens referenciadas pela página.
+
+1. No GitHub, abra **Settings > Pages** e selecione **GitHub Actions** como fonte de publicação.
+2. Envie os arquivos do site para a branch `main`.
+3. Acompanhe a execução em **Actions**. Quando terminar, o site estará disponível em:
+
+   https://vanessadosantos.github.io/N-cleo-Fraternidade-Aglaezinha/
 
 ---
 
